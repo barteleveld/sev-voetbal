@@ -40,6 +40,8 @@ p { overflow-wrap: anywhere; }
 .dot { display: inline-block; flex: 0 0 .53rem; height: .53rem; border-radius: 50%; background: currentColor; }
 .hero { position: relative; display: grid; overflow: hidden; min-height: 380px; margin-top: 16px; background: var(--forest); color: var(--white); border-radius: var(--radius); }
 .hero-copy { position: relative; padding: 27px 22px 24px; z-index: 1; }
+.welcome-badge { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: 1rem; padding: .38rem .72rem; color: var(--deep); background: var(--lime); border-radius: 999px; font-size: .78rem; font-weight: 800; }
+.welcome-badge span { display: inline-block; font-size: 1.08rem; line-height: 1; }
 .hero .eyebrow, .next-card .eyebrow { color: var(--lime); }
 .hero h1 { margin-top: .65rem; max-width: 13ch; }
 .hero-copy > p:not(.eyebrow) { margin-top: .85rem; max-width: 43ch; color: #e4eee6; }
@@ -153,8 +155,19 @@ dialog::backdrop { background: #08251dba; }
   .output { position: sticky; top: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy { animation: welcome-in .55s ease-out both; }
-  @keyframes welcome-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+  .welcome-badge { animation: welcome-badge-in 1s cubic-bezier(.2,.8,.2,1) both; }
+  .welcome-badge span { animation: welcome-ball 1.2s .15s ease-out both; }
+  .hero-copy > .eyebrow, .hero h1, .hero-copy > p:not(.eyebrow):not(.welcome-badge), .hero-copy > .button {
+    animation: welcome-in .8s .2s ease-out both;
+  }
+  .hero h1 { animation-delay: .35s; }
+  .hero-copy > p:not(.eyebrow):not(.welcome-badge) { animation-delay: .5s; }
+  .hero-copy > .button { animation-delay: .65s; }
+  .hero-image img { animation: welcome-image 1.5s ease-out both; }
+  @keyframes welcome-badge-in { from { opacity: 0; transform: translateX(-24px) scale(.93); } to { opacity: 1; transform: none; } }
+  @keyframes welcome-ball { from { transform: rotate(-180deg); } to { transform: rotate(0); } }
+  @keyframes welcome-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes welcome-image { from { opacity: .7; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
