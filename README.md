@@ -50,6 +50,9 @@ De voorbereide GitHub-workflow vernieuwt de reserve dagelijks om 05:17 UTC, test
 - `/clubzaken` — praktische clubinformatie en vervolgpagina's
 - `/wedstrijden` — concept voor het wedstrijdcentrum
 - `/lid-worden` — kiezen, kennismaken en aanmelden, met contactroutes en contributie
+- `/proeftrainen` — voorbereiding voor jeugdproeftrainingen en persoonlijke afspraken
+
+De proeftrainpagina werkt zonder database of nieuwe Vercel-instellingen. Het beheerscherm onder `/proeftrainen/beheer` is gekoppeld aan een geheime beheerlink. Bewaar die privé. Alleen de publieke verificatiesleutel staat in de repository. Bij vervanging van die sleutel is een nieuwe beheerlink nodig en moeten coördinatorlinks opnieuw worden uitgegeven. Ouderlinks blijven werken.
 
 ## Publicatie
 

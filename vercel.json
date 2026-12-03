@@ -3,6 +3,18 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/proeftrainen/:path*",
+      "headers": [
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; object-src 'none'; style-src 'self'; img-src 'self' data:" }
+      ]
+    },
+    {
+      "source": "/proeftrainen/:role(beheer|coordinator)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }

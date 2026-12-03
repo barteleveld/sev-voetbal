@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Proeftrainlink maken · SEV</title>
+  <link rel="icon" href="/proeftrainen/beelden/sev.jpg">
+  <link rel="stylesheet" href="/proeftrainen/stijl.css">
+  <script type="module" src="/proeftrainen/maken.js"></script>
+</head>
+<body data-mode="coordinator">
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="/proeftrainen"><img src="/proeftrainen/beelden/sev.jpg" width="38" height="48" alt=""><span><strong>SEV</strong><small>Sport en Vriendschap</small></span></a>
+    <span class="mast-label">Coördinator</span>
+  </div></header>
+  <main class="wrap builder">
+    <div class="builder-lead">
+      <p class="eyebrow"><span class="dot"></span> Proeftrainen bij SEV</p>
+      <h1>Een proeftrainlink maken</h1>
+      <p>Vul in wat je al hebt afgesproken. Bekijk de pagina en deel de link met de ouder.</p>
+    </div>
+    <p id="access" class="notice" role="status">Toegang controleren…</p>
+    <div id="workspace" class="builder-grid" hidden>
+      <form class="editor" id="builder-form" autocomplete="off">
+        <fieldset>
+          <legend>Speler en groep</legend>
+          <label>Voornaam kind<input name="name" maxlength="45" placeholder="Bijv. Noor"></label>
+          <label>Groep of team<select name="teamChoice">
+            <option value="">Kies een groep of team</option>
+            <optgroup label="Leeftijdsgroep"><option>O7</option><option>O8</option><option>O9</option><option>O10</option><option>O11</option><option>O12</option></optgroup>
+            <optgroup label="Specifiek team"><option>MO9-1</option><option>MO10-1</option><option>MO11-1</option><option value="anders">Ander specifiek team</option></optgroup>
+          </select></label>
+          <label id="team-extra" hidden>Teamnaam<input name="teamCustom" maxlength="32" placeholder="Bijv. O7-1"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Training</legend>
+          <label>Datum<input name="date" type="date"></label>
+          <div class="field-pair">
+            <label>Begintijd<input name="start" type="time"></label>
+            <label>Eindtijd<input name="end" type="time"></label>
+          </div>
+          <label>Trainer die ontvangt<input name="trainer" maxlength="70"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Meldplek op Kastelenring</legend>
+          <label>Meldplek<select name="venue">
+            <option value="">Kies een meldplek</option><option value="ingang">Ingang</option>
+            <option value="kantine">SEV-kantine</option><option value="panna">Pannaveldje</option>
+            <option value="veld">Trainingsveld</option><option value="anders">Eigen meldplek</option>
+          </select></label>
+          <label id="field-extra" hidden>Veldnummer<select name="field">
+            <option value="">Kies een veldnummer</option><option>1</option><option>2</option><option>3</option>
+            <option>3a</option><option>4</option><option>5</option><option>6</option><option>7</option>
+            <option>8</option><option>9</option><option>10</option><option>11</option>
+          </select></label>
+          <label id="venue-extra" hidden>Waar precies?<input name="custom" maxlength="100"></label>
+          <label>Extra praktische afspraak<textarea name="note" rows="3" maxlength="220" placeholder="Bijv. We verzamelen tien minuten voor de training."></textarea></label>
+        </fieldset>
+        <button class="button button-primary" type="submit">Maak proeftrainlink <span aria-hidden="true">→</span></button>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+      <aside class="editor output">
+        <h2>Bekijken en delen</h2>
+        <p id="output-copy">Maak eerst een link om beide versies te bekijken en de proeftrainpagina te delen.</p>
+        <div id="result" hidden>
+          <div class="actions preview-actions">
+            <a class="button button-outline" id="preview-before" target="_blank" rel="noopener noreferrer">Vóór de training ↗</a>
+            <a class="button button-outline" id="preview-after" target="_blank" rel="noopener noreferrer">Na de training ↗</a>
+          </div>
+          <label>Link voor de ouder<input id="generated-link" type="url" readonly></label>
+          <div class="actions">
+            <button class="button button-primary" id="copy-link" type="button">Kopieer link</button>
+            <a class="button button-outline" id="open-link" target="_blank" rel="noopener noreferrer">Test link ↗</a>
+          </div>
+          <label>Voorstel voor WhatsApp<textarea id="message" rows="3" readonly></textarea></label>
+          <div class="actions">
+            <a class="button button-primary" id="share-whatsapp" target="_blank" rel="noopener noreferrer">Delen via WhatsApp ↗</a>
+            <button class="button button-outline" id="copy-message" type="button">Kopieer bericht</button>
+          </div>
+          <p id="copy-status" class="feedback" role="status"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

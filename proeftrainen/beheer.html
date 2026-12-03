@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Beheer · SEV Proeftrainen</title>
+  <link rel="icon" href="/proeftrainen/beelden/sev.jpg">
+  <link rel="stylesheet" href="/proeftrainen/stijl.css">
+  <script type="module" src="/proeftrainen/maken.js"></script>
+</head>
+<body data-mode="beheer">
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="/proeftrainen"><img src="/proeftrainen/beelden/sev.jpg" width="38" height="48" alt=""><span><strong>SEV</strong><small>Sport en Vriendschap</small></span></a>
+    <span class="mast-label">Beheer</span>
+  </div></header>
+  <main class="wrap builder">
+    <div class="builder-lead">
+      <p class="eyebrow"><span class="dot"></span> Proeftrainen bij SEV</p>
+      <h1>Een link voor de coördinator</h1>
+      <p>Vul de vaste contactgegevens in die ouders op hun proeftrainpagina mogen zien.</p>
+    </div>
+    <p id="access" class="notice" role="status">Toegang controleren…</p>
+    <div id="workspace" class="builder-grid" hidden>
+      <form class="editor" id="builder-form">
+        <h2>Contactgegevens</h2>
+        <label>Naam coördinator<input name="name" required maxlength="70" autocomplete="off"></label>
+        <label>Mobiel nummer<input name="phone" type="tel" required maxlength="24" autocomplete="off" placeholder="06 1234 5678"></label>
+        <label>E-mailadres<input name="email" type="email" required maxlength="120" autocomplete="off"></label>
+        <button class="button button-primary" type="submit">Maak coördinatorlink <span aria-hidden="true">→</span></button>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+      <aside class="editor output">
+        <h2>Coördinatorlink</h2>
+        <p>Deel deze link rechtstreeks met de coördinator. Daarmee kan diegene persoonlijke proeftrainlinks maken.</p>
+        <div id="result" hidden>
+          <label>Geheime link<input id="generated-link" type="url" readonly></label>
+          <div class="actions">
+            <button class="button button-primary" id="copy-link" type="button">Kopieer link</button>
+            <a class="button button-outline" id="open-link" target="_blank" rel="noopener noreferrer">Open link ↗</a>
+          </div>
+          <p id="copy-status" class="feedback" role="status"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

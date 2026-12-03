@@ -1,0 +1,1 @@
+export const verificationKey = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExOQgHMrc4j3XkMAusZoG5dG1_gBgxinwdi5fOO-whkCU2uLhjzWkMJGV_wX2c-PPQRf_bu9kd4WTvjQCeNrPag";
