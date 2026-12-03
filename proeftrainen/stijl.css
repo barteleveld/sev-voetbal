@@ -44,7 +44,7 @@ p { overflow-wrap: anywhere; }
 .welcome-badge span { display: inline-block; font-size: 1.08rem; line-height: 1; }
 .hero .eyebrow, .next-card .eyebrow { color: var(--lime); }
 .hero h1 { margin-top: .65rem; max-width: 13ch; }
-.hero-copy > p:not(.eyebrow) { margin-top: .85rem; max-width: 43ch; color: #e4eee6; }
+.hero-copy > p:not(.eyebrow):not(.welcome-badge) { margin-top: .85rem; max-width: 43ch; color: #e4eee6; }
 .hero-copy .button { margin-top: 1.25rem; }
 .hero-image { position: relative; min-height: 190px; overflow: hidden; }
 .hero-image img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 64% 48%; }
@@ -62,7 +62,7 @@ p { overflow-wrap: anywhere; }
 .match-card, .kit, .map-section, .contact-card, .editor {
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
 }
-.match-card { position: relative; z-index: 2; margin: -13px 10px 0; padding: clamp(19px, 4vw, 38px); box-shadow: 0 15px 38px #12352612; }
+.match-card { position: relative; z-index: 2; margin: 16px 0 0; padding: clamp(19px, 4vw, 38px); box-shadow: 0 15px 38px #12352612; }
 .match-top, .section-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; flex-wrap: wrap; }
 .match-top h2, .section-top h2, .expect h2, .contact-card h2, .next-card h2 { margin-top: .4rem; }
 .countdown { display: inline-flex; align-items: center; border-radius: 6rem; padding: .42rem .82rem; background: #e9f1d8; color: #2f4d28; font-size: .82rem; font-weight: 800; }
