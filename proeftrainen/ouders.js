@@ -108,9 +108,8 @@ function refresh() {
     (name ? name + ' komt meetrainen!' : 'Samen het veld op.');
   byId('welcome-text').textContent = after ? 'We hopen dat je kind het naar zijn zin heeft gehad bij SEV. Leuk dat jullie er waren!' :
     (name ? 'Leuk dat ' + name + ' bij SEV komt kennismaken. ' +
-      (data.date ? 'Hier vind je jullie afspraak en lees je hoe je je voorbereidt.' : 'Hier lees je hoe je je voorbereidt.') +
-      ' Voetbalervaring is niet nodig.' :
-      'Komt je kind meetrainen bij SEV? Hier lees je wat je kunt verwachten en hoe je je voorbereidt. Voetbalervaring is niet nodig.');
+      (data.date ? 'Hier vind je jullie afspraak en lees je hoe je je voorbereidt.' : 'Hier lees je hoe je je voorbereidt.') :
+      'Komt je kind meetrainen bij SEV? Hier lees je wat je kunt verwachten en hoe je je voorbereidt.');
   const action = byId('hero-action');
   action.href = after ? '#after' : '#afspraak';
   action.firstChild.textContent = after ? 'Bekijk de mogelijkheden ' : data.date ? 'Bekijk jullie afspraak ' : 'Bekijk de praktische info ';
