@@ -84,7 +84,10 @@ form.addEventListener('submit', async (event) => {
     const fields = Object.fromEntries(new FormData(form));
     if (mode === 'beheer') {
       const token = await makeCoordinator(fields, signingKey);
-      link.value = url('/proeftrainen/coordinator', new URLSearchParams({ k: token }));
+      const coordinatorUrl = new URL('/proeftrainen/coordinator', location.origin);
+      coordinatorUrl.searchParams.set('naam', fields.name.trim());
+      coordinatorUrl.hash = new URLSearchParams({ k: token }).toString();
+      link.value = coordinatorUrl.href;
     } else {
       const { teamChoice, teamCustom, ...appointment } = fields;
       const data = normalize({ ...appointment, team: teamChoice === 'anders' ? teamCustom : teamChoice, contact: coordinator.profile });
@@ -123,6 +126,8 @@ async function openWorkspace() {
   try {
     if (mode === 'coordinator') {
       coordinator = await openCoordinator(key);
+      byId('coordinator-name').textContent = coordinator.profile.name;
+      byId('coordinator-welcome').hidden = false;
       restore();
       syncFields();
     } else {

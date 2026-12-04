@@ -120,6 +120,7 @@ dialog::backdrop { background: #08251dba; }
 .builder-lead { max-width: 720px; margin-bottom: 1.5rem; }
 .builder-lead h1 { margin-block: .55rem .65rem; font-size: clamp(2.4rem, 6vw, 4.5rem); }
 .builder-lead > p:last-child, .output > p { color: var(--muted); }
+.builder-lead .coordinator-welcome { margin-top: .9rem; color: var(--forest); }
 .builder-grid { display: grid; align-items: start; gap: 1.2rem; }
 .editor { min-width: 0; padding: clamp(19px, 3vw, 34px); }
 .editor h2, .editor legend { font: 700 1.55rem/1.15 Georgia, serif; letter-spacing: -.035em; }

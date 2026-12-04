@@ -4,6 +4,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getLatestNews, getLatestNewsMeta, getNewsArchiveMeta, getNewsArchivePage, SOURCE_URL } from "./lib/news.mjs";
 import { getInvestmentNews, getInvestmentNewsMeta, SOURCE_URL as INVESTMENT_SOURCE_URL } from "./lib/investment-news.mjs";
+import { coordinatorPage } from "./api/coordinator.js";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
 const PORT = Number(process.env.PORT || 4173);
@@ -51,6 +52,10 @@ const cleanRoutes = new Map([
 createServer(async (request, response) => {
   const url = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`);
 
+  if (url.pathname === "/proeftrainen/coordinator") {
+    send(response, 200, coordinatorPage(url.searchParams.get("naam")), "text/html; charset=utf-8");
+    return;
+  }
   if (url.pathname === "/api/news") {
     try {
       const archiveYears = url.searchParams.get("years");
