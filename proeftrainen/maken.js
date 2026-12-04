@@ -1,4 +1,4 @@
-import { encode, normalize } from './afspraak.js';
+import { displayDate, encode, normalize } from './afspraak.js';
 import { makeCoordinator, openBeheer, openCoordinator } from './toegang.js';
 
 const byId = (id) => document.getElementById(id);
@@ -111,7 +111,9 @@ form.addEventListener('submit', async (event) => {
         parentParams.set('voorbeeld', phase);
         byId(id).href = url('/proeftrainen', parentParams);
       }
-      const message = 'Leuk dat ' + (data.name || 'je kind') + ' komt meetrainen bij SEV! Hier vind je de informatie voor jullie proeftraining:\n' + link.value;
+      const greeting = 'Leuk dat ' + (data.name || 'je kind') + ' komt meetrainen bij SEV!';
+      const appointmentText = [data.date && displayDate(data.date), data.start && data.start + '–' + data.end + ' uur'].filter(Boolean).join(' van ');
+      const message = [greeting, appointmentText && 'De proeftraining is op ' + appointmentText + '.', 'Hier vind je de informatie voor jullie proeftraining:', link.value].filter(Boolean).join('\n\n');
       byId('message').value = message;
       byId('share-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(message);
       byId('output-copy').hidden = true;
