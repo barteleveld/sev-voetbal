@@ -30,8 +30,16 @@
           <label>Voornaam kind<input name="name" maxlength="45" placeholder="Bijv. Noor"></label>
           <label>Groep of team<select name="teamChoice">
             <option value="">Kies een groep of team</option>
-            <optgroup label="Leeftijdsgroep"><option>O7</option><option>O8</option><option>O9</option><option>O10</option><option>O11</option><option>O12</option></optgroup>
-            <optgroup label="Specifiek team"><option>MO9-1</option><option>MO10-1</option><option>MO11-1</option><option value="anders">Ander specifiek team</option></optgroup>
+            <optgroup label="Leeftijdsgroep"><option>O7</option><option>O8</option><option>O9</option><option>O10</option><option>O11</option><option>O12</option><option>MO9</option><option>MO10</option><option>MO11</option></optgroup>
+            <optgroup label="Specifiek team">
+              <option>O7-1</option><option>O7-2</option><option>O7-3</option><option>O7-4</option>
+              <option>O8-1</option><option>O8-2</option><option>O8-3</option>
+              <option>O9-1</option><option>O9-2</option><option>O9-3</option><option>O9-4</option><option>O9-5</option><option>MO9-1</option>
+              <option>O10-1</option><option>O10-2</option><option>MO10-1</option><option>MO10-2</option>
+              <option>O11-1</option><option>O11-2</option><option>O11-3</option><option>MO11-1</option>
+              <option>O12-1</option><option>O12-2</option><option>O12-3</option>
+              <option value="anders">Ander specifiek team</option>
+            </optgroup>
           </select></label>
           <label id="team-extra" hidden>Teamnaam<input name="teamCustom" maxlength="32" placeholder="Bijv. O7-1"></label>
         </fieldset>

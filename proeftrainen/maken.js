@@ -64,6 +64,20 @@ function syncFields() {
 }
 
 if (mode === 'coordinator') {
+  let automaticEnd = '';
+  value('start').addEventListener('input', () => {
+    const start = value('start').value;
+    const end = value('end');
+    if (end.value && end.value !== automaticEnd) return;
+    const match = /^(\d{2}):(\d{2})$/.exec(start);
+    if (!match || Number(match[1]) >= 23) {
+      if (end.value === automaticEnd) end.value = '';
+      automaticEnd = '';
+      return;
+    }
+    automaticEnd = String(Number(match[1]) + 1).padStart(2, '0') + ':' + match[2];
+    end.value = automaticEnd;
+  });
   byId('copy-message').addEventListener('click', copy(byId('message'), 'Bericht gekopieerd.'));
   form.addEventListener('input', syncFields);
   form.addEventListener('change', remember);
