@@ -46,7 +46,6 @@ const cleanRoutes = new Map([
   ["/de-investering", "de-investering.html"],
   ["/proeftrainen", "proeftrainen/index.html"],
   ["/proeftrainen/beheer", "proeftrainen/beheer.html"],
-  ["/proeftrainen/coordinator", "proeftrainen/coordinator.html"]
 ]);
 
 createServer(async (request, response) => {

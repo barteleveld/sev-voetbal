@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-const template = await readFile(new URL('../proeftrainen/coordinator.html', import.meta.url), 'utf8');
+const template = await readFile(new URL('../proeftrainen/coordinator-template.txt', import.meta.url), 'utf8');
 
 export function coordinatorPage(name) {
   const safeName = typeof name === 'string' ? name.trim().slice(0, 70) : '';
