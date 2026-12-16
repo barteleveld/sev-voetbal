@@ -87,7 +87,7 @@ test("every static club page uses current names and the shared news renderer", a
     assert.doesNotMatch($("body").text(), legacyTeam, page);
     assert.doesNotMatch($("body").text(), /JO betekent|Jeugd Onder/, page);
     const source = await readFile(new URL(page, root), "utf8");
-    assert.match(source, /site\.js\?v=20261006-o/, page);
+    assert.match(source, /site\.js\?v=20261216/, page);
   }
   const $ = load(await readFile(new URL("lid-worden.html", root), "utf8"));
   assert.match($("[data-joining-route='jeugd'] summary").text(), /O7–O19/);
