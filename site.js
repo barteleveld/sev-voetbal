@@ -25,7 +25,7 @@ if (headerTarget) {
   headerTarget.outerHTML = `
     <div class="announcement">
       <div class="announcement__inner">
-        <span>Welkom thuis op de Kastelenring</span>
+        <a class="ground-link" href="/organisatie-contact#location-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sportpark Kastelenring</a>
         <nav class="utility-links" aria-label="Direct naar">
           <a href="https://www.sev-voetbal.nl/programma-fw" target="_blank" rel="noreferrer">Programma</a>
           <a href="https://www.sev-voetbal.nl/afgelastingen" target="_blank" rel="noreferrer">Afgelastingen</a>
@@ -67,12 +67,15 @@ if (footerTarget) {
             <img src="${assetPath("optimized/sev-logo-small.png")}" alt="">
             <span class="brand__name"><strong>SEV</strong><small>Sport &amp; Vriendschap</small></span>
           </a>
-          <p class="footer__tagline">Eén club.<br>Een leven lang.</p>
+          <p class="footer__tagline">Eén club.<br><em>Een leven lang.</em></p>
         </div>
         <div class="footer__nav">
           <div class="footer__column">
             <h3>Snel naar</h3>
-            ${pageLinks.map(([, href, label]) => `<a href="${href}">${label}</a>`).join("")}
+            ${pageLinks.map(([, href, label]) => `<a href="${href}"${href.startsWith("https:") ? ' target="_blank" rel="noreferrer"' : ""}>${label}${href.startsWith("https:") ? " ↗" : ""}</a>`).join("")}
+          </div>
+          <div class="footer__column">
+            <h3>De vereniging</h3>
             <a href="/organisatie-contact#contact">Contact</a>
             <a href="/veilig-bij-sev">Veilig bij SEV</a>
             <a href="/privacy">Privacy</a>
@@ -169,6 +172,23 @@ document.querySelectorAll(".reveal").forEach((element) => {
   if (revealObserver) revealObserver.observe(element);
   else element.classList.add("is-visible");
 });
+
+const photoControls = document.querySelector(".photo-controls");
+if (photoControls) {
+  const photos = document.querySelectorAll("[data-club-photo]");
+  const [previous, next] = photoControls.querySelectorAll("button");
+  const counter = photoControls.querySelector("span");
+  let active = 0;
+  function showPhoto(step) {
+    photos[active].hidden = true;
+    active = (active + step + photos.length) % photos.length;
+    photos[active].hidden = false;
+    counter.textContent = `${active + 1} / ${photos.length}`;
+  }
+  previous.addEventListener("click", () => showPhoto(-1));
+  next.addEventListener("click", () => showPhoto(1));
+  photoControls.hidden = false;
+}
 
 const newsLogo = assetPath("optimized/sev-logo-small.png");
 
@@ -267,8 +287,7 @@ async function loadLatestNews(grid) {
   const storageKey = `sev-news-latest-news-v3-${limit}`;
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(storageKey) || "null"); } catch { cached = null; }
-  grid.replaceChildren();
-  if (Array.isArray(cached?.items) && cached.items.length) grid.append(...selectNewsKind(dedupeNews(cached.items)).map((item, index) => createNewsCard(item, index, featureFirst)));
+  if (Array.isArray(cached?.items) && cached.items.length) grid.replaceChildren(...selectNewsKind(dedupeNews(cached.items)).map((item, index) => createNewsCard(item, index, featureFirst)));
   try {
     await fetchNewsPayload(`/api/news?limit=${limit}&kind=news`, (payload) => {
       if (!payload.items.length) throw new Error("Lege nieuwsfeed");
@@ -277,7 +296,7 @@ async function loadLatestNews(grid) {
       if (status) status.textContent = newsStatusNote(payload).replace(/^ · /, "");
     });
   } catch {
-    if (status) status.textContent = cached?.items?.length ? "Eerder geladen nieuws · bron tijdelijk niet bereikbaar" : "Nieuws tijdelijk niet bereikbaar. Bekijk alle berichten op sev-voetbal.nl.";
+    if (status) status.textContent = cached?.items?.length ? "Eerder geladen nieuws · bron tijdelijk niet bereikbaar" : "Eerder gepubliceerd · actueel nieuws tijdelijk niet bereikbaar";
   }
 }
 
