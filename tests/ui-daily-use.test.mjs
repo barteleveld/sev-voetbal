@@ -9,11 +9,12 @@ const html = async (name) => load(await readFile(new URL(name, root), "utf8"));
 
 test("homepage prioritizes news on the same page and retains one-click programme and cancellations", async () => {
   const $ = await html("index.html");
-  const primary = $(".hero__actions a").first();
-  assert.ok(primary.hasClass("button--lime"));
-  assert.equal(primary.attr("href"), "#laatste-nieuws");
-  assert.equal($(primary.attr("href")).length, 1);
-  assert.equal($(".hero__actions a").last().attr("href"), "https://www.sev-voetbal.nl/programma-fw");
+  const front = $(".club-week");
+  assert.equal(front.find("#laatste-nieuws h1").text(), "Laatste nieuws");
+  assert.equal(front.find("#laatste-nieuws [data-news-grid]").attr("data-limit"), "4");
+  assert.equal(front.find("#laatste-nieuws a[href='/nieuws']").length, 1);
+  assert.equal(front.find("#laatste-nieuws a[href='/wedstrijdverslagen']").length, 1);
+  assert.equal(front.find(".daily-grid a[href='https://www.sev-voetbal.nl/programma-fw']").length, 1);
   assert.equal($(".daily-grid a[href='https://www.sev-voetbal.nl/afgelastingen']").length, 1);
 });
 

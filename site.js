@@ -67,7 +67,7 @@ if (footerTarget) {
             <img src="${assetPath("optimized/sev-logo-small.png")}" alt="">
             <span class="brand__name"><strong>SEV</strong><small>Sport &amp; Vriendschap</small></span>
           </a>
-          <p class="footer__tagline">Eén club.<br><em>Een leven lang.</em></p>
+          <p class="footer__tagline">Eén club.<br>Een leven lang.</p>
         </div>
         <div class="footer__nav">
           <div class="footer__column">
@@ -178,11 +178,13 @@ if (photoControls) {
   const photos = document.querySelectorAll("[data-club-photo]");
   const [previous, next] = photoControls.querySelectorAll("button");
   const counter = photoControls.querySelector("span");
+  const caption = document.querySelector("[data-photo-caption]");
   let active = 0;
   function showPhoto(step) {
     photos[active].hidden = true;
     active = (active + step + photos.length) % photos.length;
     photos[active].hidden = false;
+    caption.textContent = photos[active].querySelector("img").alt;
     counter.textContent = `${active + 1} / ${photos.length}`;
   }
   previous.addEventListener("click", () => showPhoto(-1));

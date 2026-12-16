@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05291e">
+  <meta name="theme-color" content="#002f21">
   <meta name="description" content="SEV Leidschendam — nieuws, wedstrijden, trainingen en alles wat je als lid nodig hebt.">
   <title>SEV Leidschendam — Hier hoor je bij</title>
   <link rel="icon" type="image/png" href="/assets/optimized/sev-logo-small.png">
@@ -21,50 +21,43 @@
   <meta name="twitter:image" content="https://sev-voetbal.vercel.app/assets/sev-logo.png">
   <link rel="preload" as="image" href="assets/optimized/hero-member.webp" media="(min-width: 721px)">
   <link rel="preload" as="image" href="assets/optimized/hero-member-mobile.webp" media="(max-width: 720px)">
-  <link rel="stylesheet" href="styles.css?v=20261006">
-  <script type="module" src="site.js?v=20261006-o"></script>
+  <link rel="stylesheet" href="styles.css?v=20261216">
+  <script type="module" src="site.js?v=20261216"></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#inhoud">Naar de inhoud</a>
   <div data-site-header></div>
 
   <main id="inhoud">
-    <section class="hero hero--daily" aria-labelledby="hero-title">
-      <div class="club-photos" role="group" aria-label="SEV in beeld">
-        <picture class="hero-picture" data-club-photo>
-          <source media="(max-width: 720px)" srcset="assets/optimized/hero-member-mobile.webp">
-          <img src="assets/optimized/hero-member.webp" width="1100" height="825" alt="Het meidenteam van SEV juicht na de eerste wedstrijd" fetchpriority="high" loading="eager">
-        </picture>
-        <picture data-club-photo hidden>
-          <source media="(max-width: 720px)" srcset="assets/optimized/hero-home-mobile.webp">
-          <img src="assets/optimized/hero-home.webp" alt="Onze teams op de Kastelenring" loading="lazy">
-        </picture>
-        <picture data-club-photo hidden>
-          <img src="assets/optimized/sev-facebook-teamvreugde-2026.webp" alt="Feest in de kleedkamer bij de senioren" loading="lazy">
-        </picture>
-        <div class="photo-controls" hidden>
-          <span aria-live="polite" aria-atomic="true">1 / 3</span>
-          <button type="button" aria-label="Vorige clubfoto">←</button>
-          <button type="button" aria-label="Volgende clubfoto">→</button>
-        </div>
-      </div>
-      <div class="hero__inner">
-        <div class="hero__content">
-          <p class="eyebrow eyebrow--light">Leidschendam &nbsp;·&nbsp; Sinds 1962</p>
-          <h1 id="hero-title">Hier hoor <br><em>je bij.</em></h1>
-          <div class="hero__actions">
-            <a class="button button--lime" href="#laatste-nieuws">Laatste nieuws <span class="button__arrow">↓</span></a>
-            <a class="button button--ghost" href="https://www.sev-voetbal.nl/programma-fw" target="_blank" rel="noreferrer">Programma <span class="button__arrow">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <div class="club-week">
+      <figure class="club-cover" aria-label="SEV in beeld">
+        <div class="club-photos">
+          <picture class="hero-picture" data-club-photo>
+            <source media="(max-width: 720px)" srcset="assets/optimized/hero-member-mobile.webp">
+            <img src="assets/optimized/hero-member.webp" width="1100" height="825" alt="Het meidenteam van SEV juicht na de eerste wedstrijd" fetchpriority="high" loading="eager">
+          </picture>
+          <picture data-club-photo hidden>
+            <source media="(max-width: 720px)" srcset="assets/optimized/hero-home-mobile.webp">
+            <img src="assets/optimized/hero-home.webp" alt="Onze teams op de Kastelenring" loading="lazy">
+          </picture>
+          <picture data-club-photo hidden>
+            <img src="assets/optimized/sev-facebook-teamvreugde-2026.webp" alt="Feest in de kleedkamer bij de senioren" loading="lazy">
+          </picture>
+        </div>
+        <figcaption>
+          <span data-photo-caption>Het meidenteam van SEV juicht na de eerste wedstrijd</span>
+          <div class="photo-controls" hidden>
+            <button type="button" aria-label="Vorige clubfoto">←</button>
+            <span aria-live="polite" aria-atomic="true">1 / 3</span>
+            <button type="button" aria-label="Volgende clubfoto">→</button>
+          </div>
+        </figcaption>
+      </figure>
+
       <section class="section section--news-home" id="laatste-nieuws" aria-labelledby="news-title">
         <div class="heading-row heading-row--compact">
           <div>
-            <h2 id="news-title">Laatste nieuws</h2>
+            <h1 id="news-title">Laatste nieuws</h1>
           </div>
           <div class="news-heading-actions">
             <a class="text-link" href="/nieuws">Al het nieuws →</a>
@@ -132,8 +125,8 @@
       <article class="newcomer-card">
         <div class="newcomer-card__copy">
           <p class="eyebrow eyebrow--light">Nieuw bij SEV?</p>
-          <h2>Kom meetrainen.</h2>
-          <p>Voor jeugd, senioren, vrouwen, G-voetbal, zaalvoetbal, Walking Football en de allerkleinsten. Je kunt altijd eerst meetrainen.</p>
+          <h2>Kom meetrainen</h2>
+          <p>Voor jeugd, senioren, vrouwen, G-voetbal, zaalvoetbal, Walking Football en de allerkleinsten. Kijk welke training bij je past.</p>
           <div class="card-actions">
             <a class="button button--lime" href="/lid-worden">Kies je voetbalvorm →</a>
             <a class="button button--ghost" href="mailto:sevleden@sev-voetbal.nl?subject=Kennismaken%20met%20SEV">Stel een vraag</a>
@@ -143,7 +136,7 @@
 
       <a class="identity-card" href="https://sev-brandbook.vercel.app/" target="_blank" rel="noreferrer">
         <p class="eyebrow eyebrow--light">Dit is SEV</p>
-        <h2>Sport én<br>vriendschap.</h2>
+        <h2>Sport en vriendschap</h2>
         <p>Van 1962 tot vandaag op de Kastelenring.</p>
         <strong>Ontdek de club ↗</strong>
       </a>
